@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2560" viewBox="0 0 1600 2560">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8f4ec"/>
+      <stop offset="0.55" stop-color="#f3eee5"/>
+      <stop offset="1" stop-color="#ece3d2"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e9c46f" stop-opacity="0.5"/>
+      <stop offset="0.55" stop-color="#d9a441" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#d9a441" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coin" cx="0.34" cy="0.26" r="0.9">
+      <stop offset="0" stop-color="#fbe4a4"/>
+      <stop offset="0.36" stop-color="#e2b252"/>
+      <stop offset="0.7" stop-color="#c38c2f"/>
+      <stop offset="1" stop-color="#8f5f17"/>
+    </radialGradient>
+    <linearGradient id="lip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3cc" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#6b420b" stop-opacity="0.5"/>
+    </linearGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="34" stdDeviation="38" flood-color="#8a5a16" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="2560" fill="url(#bg)"/>
+  <circle cx="800" cy="1110" r="760" fill="url(#glow)"/>
+  <circle cx="800" cy="1110" r="520" fill="none" stroke="#c08a2e" stroke-opacity="0.22" stroke-width="3"/>
+  <circle cx="800" cy="1110" r="620" fill="none" stroke="#c08a2e" stroke-opacity="0.1" stroke-width="3"/>
+  <g transform="translate(800 1110)" filter="url(#shadow)">
+    <circle cx="0" cy="0" r="300" fill="#6d4a12" opacity="0.28"/>
+    <circle cx="0" cy="-8" r="296" fill="url(#coin)"/>
+    <circle cx="0" cy="-8" r="296" fill="none" stroke="url(#lip)" stroke-width="8"/>
+    <circle cx="0" cy="-8" r="250" fill="none" stroke="#7a4e10" stroke-opacity="0.5" stroke-width="10"/>
+    <circle cx="0" cy="-8" r="230" fill="none" stroke="#fff0c2" stroke-opacity="0.55" stroke-width="5"/>
+    <g transform="translate(0 -8) scale(1.97) translate(-256 -246)">
+      <path d="M178 336 243 158h26l65 178h-42l-12.5-36h-47l-12.5 36h-41.9Zm62-70h30l-15-42-15 42Z" fill="#2a1b08"/>
+      <path d="M256 100 268 125l25 11-25 11-12 25-12-25-25-11 25-11 12-25Z" fill="#fff2cc" opacity="0.96"/>
+    </g>
+  </g>
+  <text x="800" y="1800" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="172" font-weight="600" letter-spacing="-4" fill="#1b231e">Áureo</text>
+  <text x="800" y="1900" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="12" fill="#7d7568">FINANZAS 4R3S</text>
+  <circle cx="800" cy="2070" r="10" fill="#c08a2e"/>
+  <text x="800" y="2180" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="40" font-weight="600" letter-spacing="2" fill="#8a8172">Tu dinero, con claridad dorada</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="72%" cy="16%" r="96%">
+      <stop offset="0" stop-color="#3d4e42"/>
+      <stop offset="0.46" stop-color="#1b2620"/>
+      <stop offset="1" stop-color="#0c110f"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f3cf7c" stop-opacity="0.6"/>
+      <stop offset="0.55" stop-color="#d9a441" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#d9a441" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coin" x1="172" y1="152" x2="352" y2="378" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fbe4a4"/>
+      <stop offset="0.38" stop-color="#e2b252"/>
+      <stop offset="0.72" stop-color="#c38c2f"/>
+      <stop offset="1" stop-color="#8f5f17"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="0.32" cy="0.2" r="0.85">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="0.42" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="262" r="238" fill="url(#glow)"/>
+  <circle cx="430" cy="72" r="170" fill="none" stroke="#f6d78a" stroke-opacity="0.14" stroke-width="2.5"/>
+  <circle cx="430" cy="72" r="230" fill="none" stroke="#f6d78a" stroke-opacity="0.08" stroke-width="2.5"/>
+  <g transform="translate(256 256) scale(0.74) translate(-256 -256)">
+    <circle cx="256" cy="260" r="152" fill="#6d4a12" opacity="0.45"/>
+    <circle cx="256" cy="250" r="150" fill="url(#coin)"/>
+    <circle cx="256" cy="250" r="150" fill="url(#shine)"/>
+    <circle cx="256" cy="250" r="128" fill="none" stroke="#7a4e10" stroke-opacity="0.55" stroke-width="6"/>
+    <circle cx="256" cy="250" r="118" fill="none" stroke="#fff0c2" stroke-opacity="0.55" stroke-width="3"/>
+    <path d="M178 340 243 162h26l65 178h-42l-12.5-36h-47l-12.5 36h-41.9Zm62-70h30l-15-42-15 42Z" fill="#2a1b08"/>
+    <path d="M256 100 268 125l25 11-25 11-12 25-12-25-25-11 25-11 12-25Z" fill="#fff2cc" opacity="0.96"/>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="72%" cy="16%" r="92%">
+      <stop offset="0" stop-color="#3a4a3f"/>
+      <stop offset="0.45" stop-color="#1b2620"/>
+      <stop offset="1" stop-color="#0c110f"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f3cf7c" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#d9a441" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#d9a441" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coin" x1="146" y1="122" x2="376" y2="398" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fbe4a4"/>
+      <stop offset="0.38" stop-color="#e2b252"/>
+      <stop offset="0.72" stop-color="#c38c2f"/>
+      <stop offset="1" stop-color="#8f5f17"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="0.32" cy="0.2" r="0.85">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="0.42" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lip" x1="160" y1="380" x2="360" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6b420b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff3cc" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="256" cy="252" r="236" fill="url(#glow)"/>
+  <circle cx="420" cy="92" r="120" fill="none" stroke="#f6d78a" stroke-opacity="0.16" stroke-width="2.5"/>
+  <circle cx="420" cy="92" r="172" fill="none" stroke="#f6d78a" stroke-opacity="0.09" stroke-width="2.5"/>
+  <circle cx="256" cy="256" r="152" fill="#6d4a12" opacity="0.45"/>
+  <circle cx="256" cy="246" r="150" fill="url(#coin)"/>
+  <circle cx="256" cy="246" r="150" fill="url(#shine)"/>
+  <circle cx="256" cy="246" r="150" fill="none" stroke="url(#lip)" stroke-width="5"/>
+  <circle cx="256" cy="246" r="128" fill="none" stroke="#7a4e10" stroke-opacity="0.55" stroke-width="6"/>
+  <circle cx="256" cy="246" r="118" fill="none" stroke="#fff0c2" stroke-opacity="0.55" stroke-width="3"/>
+  <g fill="#fff0c2" opacity="0.8">
+    <circle cx="256" cy="138" r="5"/>
+    <circle cx="256" cy="354" r="5"/>
+    <circle cx="148" cy="246" r="5"/>
+    <circle cx="364" cy="246" r="5"/>
+  </g>
+  <path d="M178 336 243 158h26l65 178h-42l-12.5-36h-47l-12.5 36h-41.9Zm62-70h30l-15-42-15 42Z" fill="#2a1b08"/>
+  <path d="M243 158h26l-13 37-18-5 5-32Z" fill="#3a260c" opacity="0.35"/>
+  <path d="M256 96 268 121l25 11-25 11-12 25-12-25-25-11 25-11 12-25Z" fill="#fff2cc" opacity="0.96"/>
+  <path d="M405 164 413 181l17 8-17 8-8 17-8-17-17-8 17-8 8-17Z" fill="#fbe4a4" opacity="0.92"/>
+  <circle cx="99" cy="370" r="7" fill="#f6d78a" opacity="0.7"/>
+</svg>

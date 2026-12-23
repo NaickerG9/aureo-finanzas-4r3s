@@ -1,0 +1,60 @@
+{
+  "name": "Áureo · Finanzas 4R3S",
+  "short_name": "Áureo",
+  "description": "Tu dinero, con claridad dorada. Cuentas, tarjetas, comisiones, tasas BCV y Binance, asistente en español y puente con 4R3S Inventory.",
+  "lang": "es-VE",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "theme_color": "#F3EEE5",
+  "background_color": "#F3EEE5",
+  "categories": ["finance", "productivity", "business"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nuevo gasto",
+      "short_name": "Gasto",
+      "description": "Registrar un gasto en Áureo",
+      "url": "./#/?nuevo=gasto",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Movimientos",
+      "short_name": "Movimientos",
+      "description": "Ver el historial completo",
+      "url": "./#/movimientos",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Asistente",
+      "short_name": "Asistente",
+      "description": "Preguntar por tus finanzas",
+      "url": "./#/asistente",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

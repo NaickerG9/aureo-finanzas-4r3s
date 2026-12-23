@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Áureo</string>
+    <string name="title_activity_main">Áureo</string>
+    <string name="package_name">com.aureo.finance</string>
+    <string name="custom_url_scheme">com.aureo.finance</string>
+</resources>
