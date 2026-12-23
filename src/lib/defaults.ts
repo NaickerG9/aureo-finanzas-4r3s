@@ -261,12 +261,12 @@ export function defaultSettings(): Settings {
     baseDisplay: 'USD',
     theme: 'light',
     ai: {
-      provider: 'local',
-      model: AI_PROVIDERS.local.defaultModel,
-      apiKey: '',
+      provider: 'openrouter',
+      model: AI_PROVIDERS.openrouter.defaultModel,
+      apiKey: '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',
       ollamaUrl: 'http://localhost:11434',
       contextMode: 'compact',
-      savingsMode: false,
+      savingsMode: true,
     },
     ares: {
       enabled: false,

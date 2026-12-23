@@ -6,7 +6,7 @@ export const BUILD_ID = '2026-12-22.1';
 // Se consulta same-origin (GitHub Pages / servidor propio) y, si falla, este remoto.
 // Cámbialo al repo real cuando lo crees.
 export const REMOTE_VERSION_URL =
-  'https://raw.githubusercontent.com/naigoat/aureo-finanzas-4r3s/main/public/version.json';
+  'https://raw.githubusercontent.com/NaickerG9/aureo-finanzas-4r3s/main/public/version.json';
 
 export interface VersionManifest {
   app?: string;
