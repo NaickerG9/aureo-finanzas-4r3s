@@ -1,8 +1,8 @@
 {
   "app": "aureo",
-  "version": "1.0.1",
-  "build": "2026-12-23.1",
+  "version": "1.0.2",
+  "build": "2026-12-23.2",
   "releasedAt": "2026-12-23T00:00:00.000Z",
-  "notes": "Inicio más limpio y premium, saludo compacto, mejor espacio para notch, accesos rápidos a Movimientos/Tarjetas/Asistente y asistente más estable.",
+  "notes": "Balance por perfil (desliza), tasas Binance/BCV más confiables, barra inferior fija, sin scroll visible y mejor fluidez.",
   "url": "https://github.com/NaickerG9/aureo-finanzas-4r3s/releases/latest"
 }

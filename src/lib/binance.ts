@@ -24,39 +24,54 @@ async function fetchJsonWithTimeout(url: string, ms: number, init?: RequestInit)
   }
 }
 
-/** 1) CriptoYa publica el P2P de Binance (USDT/VES) con CORS abierto. */
-async function fromCriptoYa(): Promise<BinanceRateResult | null> {
-  try {
-    const data = (await fetchJsonWithTimeout('https://criptoya.com/api/binancep2p/usdt/ves/1', 9000)) as {
-      ask?: number;
-      bid?: number;
-    };
-    const ask = Number(data?.ask);
-    const bid = Number(data?.bid);
-    const valid = [ask, bid].filter((v) => Number.isFinite(v) && v > 0);
-    if (!valid.length) return null;
-    const avg = round2(valid.reduce((a, b) => a + b, 0) / valid.length);
-    return {
-      usd: avg,
-      source: 'binance',
-      ask: Number.isFinite(ask) && ask > 0 ? ask : undefined,
-      bid: Number.isFinite(bid) && bid > 0 ? bid : undefined,
-    };
-  } catch {
-    return null;
-  }
+function pickAvg(ask?: unknown, bid?: unknown): { usd: number; ask?: number; bid?: number } | null {
+  const a = Number(ask);
+  const b = Number(bid);
+  const validAsk = Number.isFinite(a) && a > 0 ? a : undefined;
+  const validBid = Number.isFinite(b) && b > 0 ? b : undefined;
+  const values = [validAsk, validBid].filter((v): v is number => typeof v === 'number');
+  if (!values.length) return null;
+  // Promedio de compra/venta; referencia real de P2P.
+  const usd = round2(values.reduce((s, v) => s + v, 0) / values.length);
+  return { usd, ask: validAsk, bid: validBid };
 }
 
-/** 2) API pública del libro P2P de Binance (funciona en la app nativa, sin CORS). */
+/** 1) CriptoYa agregado USDT/VES (incluye binance). */
+async function fromCriptoYaUsdt(): Promise<BinanceRateResult | null> {
+  try {
+    const data = (await fetchJsonWithTimeout('https://criptoya.com/api/usdt/ves/1', 9000)) as Record<string, any>;
+    const binance = data?.binance;
+    const picked = pickAvg(binance?.ask ?? binance?.totalAsk, binance?.bid ?? binance?.totalBid);
+    if (picked) return { ...picked, source: 'binance' };
+  } catch {
+    /* siguiente */
+  }
+  return null;
+}
+
+/** 2) CriptoYa endpoint específico Binance P2P. */
+async function fromCriptoYaP2P(): Promise<BinanceRateResult | null> {
+  try {
+    const data = (await fetchJsonWithTimeout('https://criptoya.com/api/binancep2p/usdt/ves/1', 9000)) as Record<string, any>;
+    const picked = pickAvg(data?.ask ?? data?.totalAsk, data?.bid ?? data?.totalBid);
+    if (picked) return { ...picked, source: 'binance' };
+  } catch {
+    /* siguiente */
+  }
+  return null;
+}
+
+/** 3) API pública del libro P2P de Binance (mejor en app nativa; en web puede fallar por CORS). */
 async function fromBinanceP2P(): Promise<BinanceRateResult | null> {
   const body = {
     asset: 'USDT',
     fiat: 'VES',
-    tradeType: 'BUY',
+    tradeType: 'SELL', // personas vendiendo USDT (referencia común "tasa Binance")
     page: 1,
-    rows: 5,
+    rows: 10,
     payTypes: [],
     countries: [],
+    publisherType: null,
   };
   try {
     let data: unknown = null;
@@ -80,17 +95,26 @@ async function fromBinanceP2P(): Promise<BinanceRateResult | null> {
       .map((row) => Number(row?.adv?.price))
       .filter((v) => Number.isFinite(v) && v > 0);
     if (!rows.length) return null;
-    return {
-      usd: round2(rows.reduce((a, b) => a + b, 0) / rows.length),
-      source: 'binance',
-    };
+    // Promedio de las primeras ofertas visibles (más representativo que un único valor).
+    const avg = round2(rows.reduce((a, b) => a + b, 0) / rows.length);
+    return { usd: avg, source: 'binance' };
   } catch {
     return null;
   }
 }
 
-/** 3) Respaldo: DolarAPI publica el promedio paralelo del mercado. */
+/** 4) Respaldo: DolarAPI paralelo. */
 async function fromDolarApiParalelo(): Promise<BinanceRateResult | null> {
+  try {
+    const data = (await fetchJsonWithTimeout('https://ve.dolarapi.com/v1/dolares/paralelo', 8000)) as {
+      promedio?: number | null;
+      venta?: number | null;
+    };
+    const usd = Number(data?.promedio ?? data?.venta);
+    if (Number.isFinite(usd) && usd > 0) return { usd, source: 'respaldo' };
+  } catch {
+    /* siguiente */
+  }
   try {
     const data = (await fetchJsonWithTimeout('https://ve.dolarapi.com/v1/dolares', 8000)) as {
       fuente?: string;
@@ -106,11 +130,13 @@ async function fromDolarApiParalelo(): Promise<BinanceRateResult | null> {
 
 /**
  * Precio del dólar en Binance (USDT/VES P2P).
- * Orden: CriptoYa → Binance P2P directo → DolarAPI paralelo (respaldo).
+ * Orden: CriptoYa USDT -> CriptoYa Binance P2P -> Binance P2P directo -> DolarAPI paralelo (respaldo).
  */
 export async function fetchBinanceRate(): Promise<BinanceRateResult> {
-  const criptoya = await fromCriptoYa();
-  if (criptoya) return criptoya;
+  const usdt = await fromCriptoYaUsdt();
+  if (usdt) return usdt;
+  const p2p = await fromCriptoYaP2P();
+  if (p2p) return p2p;
   const direct = await fromBinanceP2P();
   if (direct) return direct;
   const fallback = await fromDolarApiParalelo();

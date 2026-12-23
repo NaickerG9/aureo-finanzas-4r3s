@@ -14,6 +14,19 @@
   padding-bottom: var(--frame-pad);
 }
 
+/* Cubre el notch/status-bar al hacer scroll (evita texto superpuesto). */
+.app-frame::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 80;
+  pointer-events: none;
+}
+
 .route-view {
   outline: none;
   min-height: 60dvh;
@@ -28,22 +41,28 @@
 .bottom-nav {
   position: fixed;
   left: 50%;
-  bottom: calc(10px + env(safe-area-inset-bottom));
+  bottom: 0;
   z-index: 60;
   display: flex;
   align-items: center;
   justify-content: space-around;
-  width: calc(100% - 24px);
-  max-width: 456px;
-  height: 66px;
-  padding: 0 6px;
+  width: 100%;
+  max-width: 480px;
+  height: calc(68px + env(safe-area-inset-bottom));
+  padding: 0 10px env(safe-area-inset-bottom);
   transform: translateX(-50%);
-  border-radius: 25px;
-  border: 1px solid var(--line-strong);
-  background: var(--dock-bg);
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  backdrop-filter: blur(22px) saturate(1.5);
-  box-shadow: 0 20px 46px -20px rgba(10, 14, 11, 0.55), 0 2px 8px rgba(10, 14, 11, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  border-radius: 22px 22px 0 0;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  background: color-mix(in oklab, var(--bg) 94%, var(--surface) 6%);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  backdrop-filter: blur(16px) saturate(1.1);
+  box-shadow: 0 -8px 24px -18px rgba(10, 14, 11, 0.14);
+}
+
+:root[data-theme='dark'] .bottom-nav {
+  background: color-mix(in oklab, var(--bg) 96%, #0f1512 4%);
+  box-shadow: 0 -10px 28px -18px rgba(0, 0, 0, 0.5);
 }
 
 :root[data-theme='dark'] .bottom-nav {

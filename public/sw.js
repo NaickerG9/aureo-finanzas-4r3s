@@ -1,5 +1,5 @@
 /* Áureo · Service Worker — precache del shell, navegación network-first y assets cache-first */
-const VERSION = 'aureo-v1.0.1';
+const VERSION = 'aureo-v1.0.2';
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 const CORE = [

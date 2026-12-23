@@ -547,6 +547,49 @@ export function answerLocally(question: string, db: AppData, now: Date = new Dat
     return { text: lines.join('\n'), matched: true, intent: 'balance' };
   }
 
+  /* ── Tarjetas ── */
+  if (/tarjeta|tarjetas/.test(n) && /que tengo|cuales|mis tarjetas|lista|mostrar|ver/.test(n)) {
+    const cards = db.cards.filter((c) => !c.archived);
+    if (!cards.length) return { text: 'No tienes tarjetas registradas todavía. Puedes agregarlas en **Tarjetas**.', matched: true, intent: 'cards' };
+    const lines = ['**Tus tarjetas:**'];
+    for (const c of cards) {
+      const bal = sourceBalance(c, db.txns);
+      const owner = db.profiles.find((p) => p.id === c.profileId)?.name ?? 'Sin perfil';
+      lines.push(`• **${c.name}** (${owner}) — ${fmtSourceBalance(db, c as any, bal)}`);
+    }
+    return { text: lines.join('\n'), matched: true, intent: 'cards' };
+  }
+
+  /* ── Cuentas ── */
+  if (/cuenta|cuentas/.test(n) && /que tengo|cuales|mis cuentas|lista|mostrar|ver/.test(n) && !/saldo/.test(n)) {
+    const accounts = db.accounts.filter((a) => !a.archived);
+    if (!accounts.length) return { text: 'No tienes cuentas registradas todavía. Puedes agregarlas en **Cuentas**.', matched: true, intent: 'accounts' };
+    const lines = ['**Tus cuentas:**'];
+    for (const a of accounts) {
+      const bal = sourceBalance(a, db.txns);
+      const owner = db.profiles.find((p) => p.id === a.profileId)?.name ?? 'Sin perfil';
+      lines.push(`• **${a.name}** (${owner}) — ${fmtSourceBalance(db, a as any, bal)}`);
+    }
+    return { text: lines.join('\n'), matched: true, intent: 'accounts' };
+  }
+
+  /* ── Resumen general / cómo voy ── */
+  if (/resumen|como voy|como ando|como estoy|dame un resumen|panorama/.test(n)) {
+    const period = detectPeriod(n, now);
+    const sum = summarize(db, period.from, period.to);
+    const total = totalUsd(db);
+    const lines = [
+      `**Panorama ${period.phrase}:**`,
+      `• Patrimonio total: **${fmtTriple(db, total)}**`,
+      `• Ingresos: **${fmt(sum.incomeUsd, 'USD')}**`,
+      `• Gastos: **${fmt(sum.expenseUsd, 'USD')}**`,
+      `• Comisiones: **${fmt(sum.feesUsd, 'USD')}**`,
+    ];
+    const net = Math.round((sum.incomeUsd + sum.feesUsd - sum.expenseUsd) * 100) / 100;
+    lines.push('', net >= 0 ? `Flujo neto: **+${fmt(net, 'USD')}**.` : `Flujo neto: **${fmt(net, 'USD')}**.`);
+    return { text: lines.join('\n'), matched: true, intent: 'summary' };
+  }
+
   /* ── Sin coincidencia ── */
   return { text: helpText(db), matched: false, intent: 'help' };
 }
