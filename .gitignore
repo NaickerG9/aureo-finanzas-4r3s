@@ -16,3 +16,7 @@ android/captures/
 .env
 .env.*
 !.env.example
+android/keystore.properties
+android/*.keystore
+android/*.jks
+release/*.aab
