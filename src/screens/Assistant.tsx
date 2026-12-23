@@ -54,8 +54,6 @@ export function Assistant() {
     ];
   }, [profiles]);
 
-  const followUps = useMemo(() => ['¿Y en bolívares?', '¿Y el mes pasado?', '¿Cuánto debo en mis tarjetas?'], []);
-
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
@@ -215,9 +213,9 @@ export function Assistant() {
               </div>
             )}
 
-            {!sending && (
+            {!sending && chat.length > 0 && chat[chat.length - 1]?.role === 'assistant' && (
               <div className="chat-followups">
-                {followUps.map((q) => (
+                {['Resumen de este mes', '¿Cuánto tengo en total?', 'Ver mis últimos movimientos'].map((q) => (
                   <button key={q} type="button" className="chat-followup" onClick={() => void send(q)}>
                     {q}
                   </button>

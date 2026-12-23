@@ -98,7 +98,7 @@ export function AppMenu() {
         </button>
 
         <div className="menu__foot">
-          <span className="menu__foot-brand"><Sparkles size={13} /> Áureo 1.0 · by 4R3S</span>
+          <span className="menu__foot-brand"><Sparkles size={13} /> Áureo 1.0.1 · by 4R3S</span>
           <span>Hecho para Venezuela 🇻🇪</span>
         </div>
         <button type="button" className="sr-only" onClick={() => setOpen(false)}><X size={14} /> Cerrar</button>

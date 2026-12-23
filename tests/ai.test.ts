@@ -15,7 +15,8 @@ function okJson(body: unknown): Response {
 
 describe('contexto para IA (bajo consumo de tokens)', () => {
   it('incluye perfiles, tasas, presupuestos, reglas y agregados', () => {
-    const ctx = buildAiContext(base, base.settings.ai, NOW) as Record<string, any>;
+    const db = withAi({ contextMode: 'compact', savingsMode: false });
+    const ctx = buildAiContext(db, db.settings.ai, NOW) as Record<string, any>;
     expect(ctx.monedaBase).toBe('USD');
     expect(ctx.tasas.bcvBsPorUsd).toBeCloseTo(948.46, 2);
     expect(ctx.tasas.binanceBsPorUsdt).toBe(1090.5);
@@ -34,7 +35,7 @@ describe('contexto para IA (bajo consumo de tokens)', () => {
     const ctxSavings = buildAiContext(dbSavings, dbSavings.settings.ai, NOW) as Record<string, any>;
     expect(ctxSavings.ultimosMovimientos).toBeUndefined();
 
-    const dbFull = withAi({ contextMode: 'full' });
+    const dbFull = withAi({ contextMode: 'full', savingsMode: false });
     const ctxFull = buildAiContext(dbFull, dbFull.settings.ai, NOW) as Record<string, any>;
     expect(ctxFull.ultimosMovimientos).toHaveLength(14);
     expect(ctxFull.seriePatrimonio).toHaveLength(6);
@@ -52,7 +53,8 @@ describe('contexto para IA (bajo consumo de tokens)', () => {
 describe('askAssistant', () => {
   it('sin IA configurada responde en modo local con 0 tokens', async () => {
     const fetchMock = vi.fn();
-    const res = await askAssistant('¿Cuánto saldo le queda a la cuenta de Luis?', base, NOW, fetchMock as unknown as typeof fetch);
+    const db = withAi({ provider: 'local', apiKey: '', model: 'aureo-local' });
+    const res = await askAssistant('¿Cuánto saldo le queda a la cuenta de Luis?', db, NOW, fetchMock as unknown as typeof fetch);
     expect(res.via).toBe('local');
     expect(res.tokensEstimate).toBe(0);
     expect(res.text).toContain('Luis');
@@ -98,7 +100,7 @@ describe('askAssistant', () => {
       { id: 'c3', role: 'user' as const, text: '¿Y Nai?', at: NOW.toISOString() },
       { id: 'c4', role: 'assistant' as const, text: 'Nai tiene sus cuentas.', at: NOW.toISOString() },
     ];
-    const db = { ...withAi({ provider: 'ollama', model: 'llama3.2:3b', ollamaUrl: 'http://localhost:11434/' }), chat: history };
+    const db = { ...withAi({ provider: 'ollama', model: 'llama3.2:3b', ollamaUrl: 'http://localhost:11434/', savingsMode: false }), chat: history };
     const fetchMock = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
       expect(String(url)).toBe('http://localhost:11434/v1/chat/completions');
       const body = JSON.parse(String(init?.body));

@@ -1,8 +1,8 @@
 {
   "app": "aureo",
-  "version": "1.0.0",
-  "build": "2026-12-22.1",
-  "releasedAt": "2026-12-22T00:00:00.000Z",
-  "notes": "Lanzamiento inicial de Áureo: dashboard, perfiles, cuentas, tarjetas, movimientos, comisiones, asistente local/IA, puente 4R3S y respaldo offline.",
+  "version": "1.0.1",
+  "build": "2026-12-23.1",
+  "releasedAt": "2026-12-23T00:00:00.000Z",
+  "notes": "Inicio más limpio y premium, saludo compacto, mejor espacio para notch, accesos rápidos a Movimientos/Tarjetas/Asistente y asistente más estable.",
   "url": "https://github.com/NaickerG9/aureo-finanzas-4r3s/releases/latest"
 }

@@ -442,6 +442,53 @@ export function answerLocally(question: string, db: AppData, now: Date = new Dat
     };
   }
 
+  /* ── Deuda de tarjetas (follow-up común) ── */
+  if (/debo|deuda|cuanto debo|debo en (mis )?tarjetas?/.test(n) && /tarjeta|tarjetas|credito|deuda|debo/.test(n)) {
+    const debt = creditDebtUsd(db);
+    const creditCards = db.cards.filter((c) => c.cardType === 'credit' && !c.archived);
+    if (creditCards.length === 0) {
+      return { text: 'No tienes tarjetas de crédito registradas.', matched: true, intent: 'debt' };
+    }
+    const lines: string[] = [];
+    if (debt > 0) {
+      lines.push(`Tu deuda total en tarjetas de crédito es **${fmt(debt, 'USD')}** (≈ ${fmt(debt * db.fx.bcv.usd, 'VES')} BCV · ${fmt(debt * db.fx.binance.usd, 'VES')} Binance).`);
+    } else {
+      lines.push('No tienes deuda pendiente en tarjetas de crédito. ✦');
+    }
+    lines.push('');
+    for (const c of creditCards) {
+      const bal = sourceBalance(c, db.txns);
+      const owed = bal < 0 ? Math.abs(bal) : 0;
+      lines.push(`• **${c.name}**: ${owed > 0 ? `debes ${fmt(owed, 'USD')}` : 'al día'}${c.creditLimit ? ` (límite ${fmt(c.creditLimit, 'USD')})` : ''}`);
+    }
+    return { text: lines.join('\n'), matched: true, intent: 'debt' };
+  }
+
+  /* ── Follow-ups cortos: "en bolívares / y en bs" ── */
+  if (/^(y )?(en )?(bolivares|bs|bolivar|binance|bcv|dolares|usd)(\?)?$/.test(n) || /cuanto es (eso )?en (bolivares|bs|binance|dolares)/.test(n)) {
+    const total = totalUsd(db);
+    return {
+      text: `Tu patrimonio total equivale a **${fmt(total * db.fx.bcv.usd, 'VES')}** al BCV y **${fmt(total * db.fx.binance.usd, 'VES')}** en Binance (base ${fmt(total, 'USD')}).`,
+      matched: true,
+      intent: 'balance_fx',
+    };
+  }
+
+  /* ── Follow-up "mes pasado" sin otro contexto ── */
+  if (/^(y )?(el )?mes pasado(\?)?$/.test(n) || /^(y )?la semana pasada(\?)?$/.test(n)) {
+    const period = detectPeriod(n, now);
+    const sum = summarize(db, period.from, period.to);
+    const lines = [
+      `Resumen ${period.phrase}:`,
+      `• Ingresos: **${fmt(sum.incomeUsd, 'USD')}**`,
+      `• Gastos: **${fmt(sum.expenseUsd, 'USD')}**`,
+      `• Comisiones cobradas: **${fmt(sum.feesUsd, 'USD')}**`,
+    ];
+    const balance = Math.round((sum.incomeUsd + sum.feesUsd - sum.expenseUsd) * 100) / 100;
+    lines.push('', balance >= 0 ? `Flujo neto positivo: **${fmt(balance, 'USD')}**.` : `Flujo neto negativo: **${fmt(balance, 'USD')}**.`);
+    return { text: lines.join('\n'), matched: true, intent: 'period_summary' };
+  }
+
   /* ── Saldos / patrimonio ── */
   const looksLikeBalance =
     /saldo|patrimonio|disponible|total|cuanto (tiene|tienen|hay|queda|le queda|tengo|tenemos|es)|cuanto dinero|cuanto hay|como va (mi|el) (dinero|patrimonio)/.test(n);

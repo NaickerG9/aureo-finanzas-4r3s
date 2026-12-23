@@ -552,6 +552,25 @@ export const useStore = create<StoreState>()(
       partialize: (s) => dataSlice(s) as unknown as StoreState,
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<AppData>;
+        const mergedAi = { ...current.settings.ai, ...(p.settings?.ai ?? {}) };
+        // Migración suave: si el usuario tenía el asistente local por defecto (sin configurar),
+        // activamos el asistente preconfigurado de Áureo para que funcione de inmediato.
+        const wasDefaultLocal =
+          mergedAi.provider === 'local' &&
+          !mergedAi.apiKey &&
+          (!mergedAi.model || mergedAi.model === 'aureo-local');
+        const ai = wasDefaultLocal ? { ...mergedAi, ...current.settings.ai, apiKey: current.settings.ai.apiKey || mergedAi.apiKey } : mergedAi;
+        // Si venía local por defecto, usar el nuevo default completo.
+        const finalAi = wasDefaultLocal
+          ? {
+              ...mergedAi,
+              provider: current.settings.ai.provider,
+              model: current.settings.ai.model,
+              apiKey: current.settings.ai.apiKey,
+              contextMode: mergedAi.contextMode || current.settings.ai.contextMode,
+              savingsMode: true,
+            }
+          : mergedAi;
         return {
           ...current,
           ...p,
@@ -564,7 +583,7 @@ export const useStore = create<StoreState>()(
           settings: {
             ...current.settings,
             ...(p.settings ?? {}),
-            ai: { ...current.settings.ai, ...(p.settings?.ai ?? {}) },
+            ai: finalAi,
             ares: { ...current.settings.ares, ...(p.settings?.ares ?? {}) },
           },
           ares: { ...current.ares, ...(p.ares ?? {}) },

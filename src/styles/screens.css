@@ -8,11 +8,11 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 20px var(--screen-pad) 8px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) var(--screen-pad) 8px;
 }
 
 .dash {
-  gap: 14px;
+  gap: 12px;
 }
 
 .screen-footnote {
@@ -1812,4 +1812,97 @@
   font-size: 11px;
   line-height: 1.5;
   color: var(--muted);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Dashboard calm (v1.1) — inicio minimalista/premium
+   ═══════════════════════════════════════════════════════════════════════ */
+.dash--calm { gap: 14px; }
+.dash-head--calm { align-items: flex-start; }
+.dash-head__copy { min-width: 0; }
+.dash-head__title--calm {
+  margin: 4px 0 0;
+  font-size: clamp(20px, 5.2vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.dash-head__greet { color: var(--ink-soft); font-weight: 600; }
+.dash-head__name { color: var(--ink); }
+.dash-head__id { min-width: 0; flex: 1; }
+.dash-head__id > div { min-width: 0; }
+
+.home-balance {
+  position: relative;
+  padding: 18px 18px 16px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 92%, var(--gold-soft) 8%), var(--surface));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.home-balance__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.home-balance__label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.home-balance__value {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 8vw, 42px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  word-break: break-word;
+}
+.home-balance__alt { margin: 8px 0 0; font-size: 13px; color: var(--ink-muted); }
+.home-balance__alt strong { color: var(--ink-soft); font-weight: 700; }
+.home-balance__fx {
+  width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--bg-soft); color: var(--ink-muted); display: grid; place-items: center; flex: none;
+}
+.home-balance__fx:hover { color: var(--gold); border-color: color-mix(in oklab, var(--gold) 30%, var(--line)); }
+.home-balance__seg { margin-top: 14px; }
+.home-balance__seg .segmented { width: 100%; }
+.home-balance__rates { margin-top: 12px; }
+.home-balance__rates .rates-strip { padding: 0; background: transparent; border: 0; box-shadow: none; }
+.home-balance__rates .rates-strip__item { background: transparent; }
+
+.home-actions { display: flex; flex-direction: column; gap: 10px; }
+.home-action {
+  display: flex; align-items: center; gap: 14px;
+  width: 100%; padding: 14px 14px;
+  border-radius: 18px; border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(27,33,28,0.03);
+  text-align: left;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+.home-action:hover { transform: translateY(-1px); border-color: color-mix(in oklab, var(--gold) 22%, var(--line)); }
+.home-action:active { transform: translateY(0); }
+.home-action__icon {
+  width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex: none;
+}
+.home-action__icon--emerald { background: #E7F3EC; color: #2E6B4F; }
+.home-action__icon--blue { background: #EAF1FA; color: #3E6FA3; }
+.home-action__icon--gold { background: #FBF3DF; color: #A06A12; }
+:root[data-theme='dark'] .home-action__icon--emerald { background: rgba(79,154,107,.16); color: #8DD0A9; }
+:root[data-theme='dark'] .home-action__icon--blue { background: rgba(96,147,201,.16); color: #9CC2F0; }
+:root[data-theme='dark'] .home-action__icon--gold { background: rgba(232,193,74,.14); color: #F0D37A; }
+.home-action__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.home-action__text strong { font-size: 15px; color: var(--ink); font-weight: 700; }
+.home-action__text small { font-size: 12px; color: var(--ink-muted); }
+.home-action__chev { color: var(--ink-muted); flex: none; }
+
+.home-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.home-cards__item { min-width: 0; }
+.home-cards .bank-card { width: 100%; }
+@media (max-width: 420px) {
+  .home-cards { grid-template-columns: 1fr; }
+  .dash-head__title--calm { font-size: 24px; }
 }
