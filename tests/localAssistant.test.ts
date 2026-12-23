@@ -17,7 +17,7 @@ describe('asistente local', () => {
     expect(res.text).toContain(fmt(luisTotal, 'USD'));
     expect(res.text).toContain('al BCV');
     expect(res.text).toContain('en Binance');
-    expect(res.text).toContain('Binance Spot');
+    expect(res.text).toContain('Binance Luis');
     expect(res.text).toContain('Binance Card');
   });
 

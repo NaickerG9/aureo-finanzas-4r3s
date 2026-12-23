@@ -571,9 +571,20 @@ export const useStore = create<StoreState>()(
               savingsMode: true,
             }
           : mergedAi;
+        // Migración de nombre: "Binance Spot" -> "Binance {perfil}"
+        const profilesForNames = (p.profiles ?? current.profiles) as any[];
+        const accountsMigrated = ((p.accounts ?? current.accounts) as any[]).map((a: any) => {
+          if (a && a.name === 'Binance Spot') {
+            const owner = profilesForNames.find((pr: any) => pr.id === a.profileId);
+            return { ...a, name: owner?.name ? `Binance ${owner.name.split(/\s+/)[0]}` : 'Binance' };
+          }
+          return a;
+        });
+
         return {
           ...current,
           ...p,
+          accounts: accountsMigrated,
           fx: {
             ...current.fx,
             ...(p.fx ?? {}),

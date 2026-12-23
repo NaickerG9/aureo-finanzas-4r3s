@@ -49,7 +49,7 @@ export function buildDemoData(userName: string, now: Date = new Date()): AppData
   ];
 
   const accounts: Account[] = [
-    { kind: 'account', id: 'a-binance', name: 'Binance Spot', profileId: P.luis, type: 'crypto', currency: 'USDT', initialBalance: 420, color: '#E0A63A', icon: 'coins', provider: 'Binance', note: 'USDT disponible en Spot', createdAt: created },
+    { kind: 'account', id: 'a-binance', name: 'Binance Luis', profileId: P.luis, type: 'crypto', currency: 'USDT', initialBalance: 420, color: '#E0A63A', icon: 'coins', provider: 'Binance', note: 'USDT disponible', createdAt: created },
     { kind: 'account', id: 'a-banesco', name: 'Banesco', profileId: P.luis, type: 'bank', currency: 'VES', initialBalance: 95000, color: '#0E5AA7', icon: 'landmark', provider: 'Banesco', note: 'Cuenta en bolívares', createdAt: created },
     { kind: 'account', id: 'a-cash', name: 'Efectivo $', profileId: P.luis, type: 'cash', currency: 'USD', initialBalance: 210, color: '#1E9E72', icon: 'banknote', provider: 'Efectivo', createdAt: created },
     { kind: 'account', id: 'a-vnl', name: 'VNL Saldo', profileId: P.luis, type: 'wallet', currency: 'USD', initialBalance: 120, color: '#7C5CFF', icon: 'wallet', provider: 'VNL', createdAt: created },

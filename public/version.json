@@ -1,8 +1,8 @@
 {
   "app": "aureo",
-  "version": "1.0.2",
-  "build": "2026-12-23.2",
+  "version": "1.0.3",
+  "build": "2026-12-23.3",
   "releasedAt": "2026-12-23T00:00:00.000Z",
-  "notes": "Balance por perfil (desliza), tasas Binance/BCV más confiables, barra inferior fija, sin scroll visible y mejor fluidez.",
+  "notes": "Pulido visual: notch del mismo tono, sin línea de scroll, aviso de actualización al iniciar y detalles de tasas/movimientos mejorados.",
   "url": "https://github.com/NaickerG9/aureo-finanzas-4r3s/releases/latest"
 }

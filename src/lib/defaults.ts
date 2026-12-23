@@ -115,7 +115,7 @@ export interface AccountPreset {
 }
 
 export const ACCOUNT_PRESETS: AccountPreset[] = [
-  { name: 'Binance Spot', provider: 'Binance', type: 'crypto', currency: 'USDT', color: '#E0A63A', icon: 'coins' },
+  { name: 'Binance', provider: 'Binance', type: 'crypto', currency: 'USDT', color: '#E0A63A', icon: 'coins' },
   { name: 'Banesco', provider: 'Banesco', type: 'bank', currency: 'VES', color: '#0E5AA7', icon: 'landmark' },
   { name: 'Bancamiga', provider: 'Bancamiga', type: 'bank', currency: 'VES', color: '#D95F45', icon: 'landmark' },
   { name: 'Mercantil', provider: 'Mercantil', type: 'bank', currency: 'VES', color: '#2F3E5C', icon: 'landmark' },

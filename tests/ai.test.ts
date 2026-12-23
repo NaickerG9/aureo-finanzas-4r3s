@@ -45,7 +45,7 @@ describe('contexto para IA (bajo consumo de tokens)', () => {
     const prompt = buildSystemPrompt(base, base.settings.ai, NOW);
     expect(prompt).toContain('CONTEXTO_JSON');
     expect(prompt).toContain('Nunca inventes');
-    expect(prompt).toContain('Binance Spot');
+    expect(prompt).toContain('Binance Luis');
     expect(prompt.length).toBeLessThan(9000); // contexto realmente compacto
   });
 });
@@ -58,7 +58,7 @@ describe('askAssistant', () => {
     expect(res.via).toBe('local');
     expect(res.tokensEstimate).toBe(0);
     expect(res.text).toContain('Luis');
-    expect(res.text).toContain('Binance Spot');
+    expect(res.text).toContain('Binance Luis');
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -138,7 +138,7 @@ describe('askAssistant', () => {
     expect(res.tokensEstimate).toBe(0);
     expect(res.text).toContain('API key inválida');
     expect(res.text).toContain('Respondí en modo local');
-    expect(res.text).toContain('Binance Spot');
+    expect(res.text).toContain('Binance Luis');
   });
 
   it('si la IA falla y la pregunta es abierta, sugiere revisar la configuración', async () => {

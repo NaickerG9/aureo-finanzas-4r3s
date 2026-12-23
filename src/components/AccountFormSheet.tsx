@@ -197,7 +197,7 @@ export function AccountFormSheet({
                 setName(e.target.value);
                 setError('');
               }}
-              placeholder="Ej. Banesco, Binance Spot…"
+              placeholder="Ej. Banesco, Binance Luis…"
               maxLength={40}
             />
           </label>

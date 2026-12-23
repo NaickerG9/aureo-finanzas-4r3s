@@ -26,15 +26,19 @@ export function UpdateBanner() {
 
   useEffect(() => {
     // Comprobación silenciosa al abrir + cuando vuelve la conexión/enfoque.
-    const t = setTimeout(() => void runCheck(true), 2500);
+    void runCheck(true);
+    const t = setTimeout(() => void runCheck(true), 1200);
     const onFocus = () => { void runCheck(true); };
     const onOnline = () => { void runCheck(true); };
+    const onVisible = () => { if (document.visibilityState === 'visible') void runCheck(true); };
     window.addEventListener('focus', onFocus);
     window.addEventListener('online', onOnline);
+    document.addEventListener('visibilitychange', onVisible);
     return () => {
       clearTimeout(t);
       window.removeEventListener('focus', onFocus);
       window.removeEventListener('online', onOnline);
+      document.removeEventListener('visibilitychange', onVisible);
     };
   }, [runCheck]);
 

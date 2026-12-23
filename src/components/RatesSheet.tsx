@@ -120,11 +120,11 @@ export function RatesSheet() {
 
         <div className="rates-sheet__gap">
           <div>
-            <span className="rates-sheet__gap-label">Brecha Binance vs. BCV</span>
-            <strong className={gap >= 0 ? 'is-up' : 'is-down'}>{num(gap, 1)} %</strong>
+            <span className="rates-sheet__gap-label">Equivalencia Binance → BCV</span>
+            <strong className={gap >= 0 ? 'is-up' : 'is-down'}>{bcvVal > 0 ? `$ ${num(binVal / bcvVal, 2)}` : '—'}</strong>
           </div>
           <p>
-            Referencia: 1 USD = <strong>Bs {num(bcvVal, 2)}</strong> BCV · 1 USDT = <strong>Bs {num(binVal, 2)}</strong> Binance
+            1 USDT en Binance (<strong>Bs {num(binVal, 2)}</strong>) equivale a <strong>{bcvVal > 0 ? num(binVal / bcvVal, 2) : '—'} USD</strong> al precio BCV (Bs {num(bcvVal, 2)}). Brecha: {num(gap, 1)} %.
           </p>
         </div>
 
