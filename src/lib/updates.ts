@@ -1,7 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 
-export const APP_VERSION = '1.0.3';
-export const BUILD_ID = '2026-12-23.3';
+export const APP_VERSION = '1.0.4';
+export const BUILD_ID = '2026-12-23.4';
 // Endpoint de versión para micro-actualizaciones.
 // Se consulta same-origin (GitHub Pages / servidor propio) y, si falla, este remoto.
 // Cámbialo al repo real cuando lo crees.

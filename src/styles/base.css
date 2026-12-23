@@ -1483,6 +1483,9 @@ html, body, * {
   height: 0 !important;
   display: none !important;
 }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; height: 100%; }
+body { height: 100%; overflow: hidden; }
+#root { height: 100%; }
+
 .app-shell, .app-frame, .route-view { overflow-x: clip; }
 body { overflow-y: auto; }

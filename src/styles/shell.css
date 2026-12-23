@@ -11,21 +11,15 @@
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
+  padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: var(--frame-pad);
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
-
-/* Cubre el notch/status-bar al hacer scroll (evita texto superpuesto). */
-.app-frame::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: env(safe-area-inset-top, 0px);
-  background: var(--bg);
-  z-index: 80;
-  pointer-events: none;
-}
+.app-frame::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
 .route-view {
   outline: none;
@@ -295,11 +289,14 @@
 
 .onboarding-frame {
   position: relative;
-  min-height: 100dvh;
+  height: 100dvh;
   display: flex;
   justify-content: center;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
 }
+.onboarding-frame::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
 .onboarding {
   position: relative;
@@ -309,7 +306,7 @@
   width: 100%;
   max-width: 500px;
   min-height: 100dvh;
-  padding: calc(16px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom));
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 22px calc(20px + env(safe-area-inset-bottom, 0px));
   overflow: hidden;
   transition: opacity 0.35s, transform 0.35s;
 }

@@ -1,8 +1,8 @@
 {
   "app": "aureo",
-  "version": "1.0.3",
-  "build": "2026-12-23.3",
+  "version": "1.0.4",
+  "build": "2026-12-23.4",
   "releasedAt": "2026-12-23T00:00:00.000Z",
-  "notes": "Pulido visual: notch del mismo tono, sin línea de scroll, aviso de actualización al iniciar y detalles de tasas/movimientos mejorados.",
+  "notes": "Ajuste de notch/safe-area y scroll sin barra visible.",
   "url": "https://github.com/NaickerG9/aureo-finanzas-4r3s/releases/latest"
 }

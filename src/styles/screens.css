@@ -8,7 +8,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: calc(14px + env(safe-area-inset-top, 0px)) var(--screen-pad) 8px;
+  padding: 14px var(--screen-pad) 8px;
 }
 
 .dash {

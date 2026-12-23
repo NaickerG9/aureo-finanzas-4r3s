@@ -18,7 +18,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: calc(14px + env(safe-area-inset-top, 0px)) var(--screen-pad) 11px;
+  padding: 14px var(--screen-pad) 11px;
   border-bottom: 1px solid var(--line);
   background: color-mix(in oklab, var(--bg) 76%, transparent);
   -webkit-backdrop-filter: blur(12px);
